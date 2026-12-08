@@ -143,6 +143,7 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .hero-stats { display: flex; gap: 34px; flex-wrap: wrap; margin-top: 42px; }
 .hero-stat strong { display: block; font-size: 1.55rem; font-weight: 800; }
 .hero-stat span { font-size: 0.84rem; color: rgba(255, 255, 255, 0.75); }
+.hero-note { margin: 20px 0 0; font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
 
 /* ---------- cards / grids ---------- */
 .grid { display: grid; gap: 22px; }
@@ -540,6 +541,15 @@ table.spec td:first-child { font-weight: 700; color: var(--color-primary-dark); 
 .path-meta li::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 7px;
   border-radius: 50%; background: #0E6E8C; }
 @media (max-width: 720px) { .path-row { grid-template-columns: 1fr; } }
+
+/* homepage: keep the long reference archive available without crowding the OEM path */
+.series-archive { margin-top: 20px; }
+.series-archive summary { display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border: 1px solid var(--color-border); border-radius: 8px; background: #fff; color: var(--color-primary-dark);
+  font-weight: 700; cursor: pointer; list-style: none; }
+.series-archive summary::-webkit-details-marker { display: none; }
+.series-archive summary::after { content: "+"; color: var(--color-primary); font-size: 1.1rem; }
+.series-archive[open] summary::after { content: "−"; }
 
 /* capability / process pages */
 .step-list { counter-reset: step; }
