@@ -1,7 +1,7 @@
 /*!
  * Entrol Fishing — site behaviour
  * - mobile nav
- * - dataLayer events: whatsapp_click / rfq_submit (GTM)
+ * - dataLayer events: whatsapp_click / email_inquiry_click / rfq_submit (GTM)
  * - RFQ form client-side spam screen (mirrors supabase/functions/fishing-submit-lead)
  */
 (function () {
@@ -96,6 +96,21 @@
   function track(event, params) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(Object.assign({ event: event }, params || {}));
+  }
+
+  /* ---------- Floating email inquiry ---------- */
+  if (document.body && !document.querySelector('.email-float')) {
+    var emailFloat = document.createElement('a');
+    emailFloat.className = 'email-float';
+    emailFloat.href = 'mailto:wangyan@entrol.com?subject=Fishing%20Rod%20OEM%20Inquiry&body=Hello%20Entrol%20Fishing%2C%0A%0AI%20would%20like%20to%20discuss%20a%20fishing%20rod%20project.%0A%0AMarket%3A%0ARod%20type%3A%0AEstimated%20quantity%3A%0A%0A';
+    emailFloat.setAttribute('aria-label', 'Email Entrol Fishing about an OEM inquiry');
+    emailFloat.setAttribute('title', 'Email us about your rod project');
+    emailFloat.setAttribute('data-track', 'email-inquiry');
+    emailFloat.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5zm2 .2v.1l7 5.1 7-5.1v-.1a.5.5 0 0 0-.5-.5h-13a.5.5 0 0 0-.5.5m14 2.6-6.4 4.7a1 1 0 0 1-1.2 0L5 8.3v10.2a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5z"/></svg>';
+    emailFloat.addEventListener('click', function () {
+      track('email_inquiry_click', { page: location.pathname });
+    });
+    document.body.appendChild(emailFloat);
   }
 
   /* ---------- WhatsApp float ---------- */
